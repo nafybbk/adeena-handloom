@@ -390,7 +390,8 @@ button,input,select,textarea{font-family:inherit}
 <div class="toast" id="toast"></div>
 
 <script>
-const SUPA_URL = 'https://tjenyhlftohznnokpq.supabase.co';
+<script>
+const SUPA_URL = 'https://ijenyihlfbtohznnqkpq.supabase.co';
 const SUPA_ANON = 'sb_publishable_2npGk7UV0-ooBGbSi0srQw_8oYeZRcf';
 const CLOUD_NAME = 'ahbbk';
 const CLOUD_PRESET = 'adeena uploads';
@@ -414,7 +415,7 @@ async function supa(path, opts={}){
     method: opts.method || 'GET',
     headers: {
       apikey: SUPA_ANON,
-      Authorization: `Bearer ${SUPA_ANON}`,
+      // Authorization: `Bearer ${SUPA_ANON}`,
       'Content-Type': 'application/json',
       Prefer: opts.prefer || ''
     },
@@ -427,7 +428,7 @@ async function supa(path, opts={}){
 
 async function loadProducts(){
   try{
-    const rows = await supa('products?order=id.desc');
+    const rows = await supa('ah_products?order=id.desc');
     products = (rows || []).map(r => ({
       id: r.id,
       name: r.name,
@@ -564,7 +565,7 @@ async function doLogin(){
   const enteredHash = await sha256(entered);
   let valid = (entered === DEFAULT_PASS);
   try{
-    const rows = await supa('settings?key=eq.admin_pass&select=value');
+    const rows = await supa('ah_settings?key=eq.admin_pass&select=value');
     if(rows && rows[0] && rows[0].value){
       valid = (rows[0].value === enteredHash || rows[0].value === entered);
     }
@@ -585,7 +586,7 @@ async function changeAdminPass(){
   if(!np || np.trim().length < 6) return;
   const hash = await sha256(np.trim());
   try{
-    await supa('settings', {
+    await supa('ah_settings', {
       method: 'POST',
       prefer: 'resolution=merge-duplicates,return=minimal',
       body: JSON.stringify({ key: 'admin_pass', value: hash })
@@ -691,10 +692,10 @@ async function saveProduct(){
 
   try{
     if(editingId){
-      await supa(`products?id=eq.${editingId}`, { method:'PATCH', body:JSON.stringify(payload) });
+      await supa(`ah_products?id=eq.${editingId}`, { method:'PATCH', body:JSON.stringify(payload) });
       toast('Product updated');
     }else{
-      await supa('products', { method:'POST', body:JSON.stringify(payload) });
+      await supa('ah_products', { method:'POST', body:JSON.stringify(payload) });
       toast('Product added');
     }
     resetForm();
@@ -707,7 +708,7 @@ async function saveProduct(){
 
 async function toggleStock(id, val){
   try{
-    await supa(`products?id=eq.${id}`, { method:'PATCH', body:JSON.stringify({ available: val }) });
+    await supa(`ah_products?id=eq.${id}`, { method:'PATCH', body:JSON.stringify({ available: val }) });
     await loadProducts();
     toast(val ? 'Marked In Stock' : 'Marked Sold Out');
   }catch(e){ toast('Failed to update'); }
